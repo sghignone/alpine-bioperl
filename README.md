@@ -1,22 +1,107 @@
 # alpine-bioperl
-Singularity-recipe and docker-file, based on Alpine Linux 3.25, for BioPerl version 1.7.8.
+
+[![Base: Alpine 3.25](https://img.shields.io/badge/base-Alpine%203.25-0D597F?logo=alpinelinux&logoColor=white)](https://alpinelinux.org/)
+[![BioPerl 1.7.8](https://img.shields.io/badge/BioPerl-1.7.8-39457E?logo=perl&logoColor=white)](https://metacpan.org/dist/BioPerl)
+[![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](#docker)
+[![Apptainer / Singularity](https://img.shields.io/badge/Apptainer%20%2F%20Singularity-ready-1D2D44)](#apptainer--singularity)
+[![Docker pulls](https://img.shields.io/docker/pulls/sghignone/alpine-bioperl?logo=docker&logoColor=white)](https://hub.docker.com/r/sghignone/alpine-bioperl)
+[![Image size (base)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-base?label=size%20base)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
+[![Image size (remotedb)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-remotedb?label=size%20remotedb)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
+[![Last commit](https://img.shields.io/github/last-commit/sghignone/alpine-bioperl)](https://github.com/sghignone/alpine-bioperl/commits/master)
+
+Lightweight [BioPerl](https://bioperl.org/) containers built on Alpine Linux, for
+workstations (Docker) and HPC clusters (Apptainer / Singularity).
+
+Most BioPerl images are built on Debian and weigh 250–600 MB. alpine-bioperl keeps the
+same BioPerl toolkit in a much smaller image: compilers and development headers are
+used only during the build and removed in the same layer, so the final image holds
+just Perl, BioPerl and the libraries they need at run time.
+
+![alpine-bioperl at a glance: Alpine base, Perl, BioPerl core, optional remote-database layer, Docker and Apptainer outputs, image sizes](docs/alpine-bioperl_infographic.jpg)
 
 ## Variants
-| Tag | Recipes | Content |
+
+| Tag | Recipes | Content | Size (uncompressed / download) |
+|---|---|---|---|
+| `1.7.8-base` | `Dockerfile`, `Singularity` | BioPerl 1.7.8 core, Bundle::BioPerl, Parallel::ForkManager, Tree, XML::LibXML, DB_File, DBD::Pg | 121 MB / 25 MB |
+| `1.7.8-remotedb` | `Dockerfile.remotedb`, `Singularity.remotedb` | base + remote database access over HTTPS | 128 MB / 26 MB |
+
+For comparison, the previous image (BioPerl 1.7.7 on `alpine:latest`) was 557 MB / 129 MB.
+
+### What the base image covers
+
+BioPerl core modules for everyday sequence work: reading and writing sequence formats
+(`Bio::SeqIO`), parsing BLAST/HMMER/other search reports (`Bio::SearchIO`), multiple
+alignments (`Bio::AlignIO`, `Bio::SimpleAlign`), phylogenetic trees (`Bio::TreeIO`),
+sequence features and annotation, translation and other sequence utilities.
+
+### What remotedb adds
+
+Since BioPerl 1.7.3 the modules that query online databases are no longer part of the
+core distribution. The `remotedb` variant installs them:
+
+| Module(s) | Distribution | Database |
 |---|---|---|
-| `1.7.8-base` | `Dockerfile`, `Singularity` | BioPerl 1.7.8 core + Bundle::BioPerl, Parallel::ForkManager, Tree |
-| `1.7.8-remotedb` | `Dockerfile.remotedb`, `Singularity.remotedb` | base + remote database access: Bio::DB::GenBank/GenPept/EntrezGene/Taxonomy (NCBIHelper), Bio::DB::EUtilities, EMBL, SwissProt, RefSeq, BioFetch, HTTPS support |
+| `Bio::DB::GenBank`, `Bio::DB::GenPept`, `Bio::DB::Query::GenBank` | Bio-DB-NCBIHelper | NCBI nucleotide and protein |
+| `Bio::DB::EntrezGene`, `Bio::DB::Taxonomy` (entrez) | Bio-DB-NCBIHelper | NCBI Gene and Taxonomy |
+| `Bio::DB::EUtilities` | Bio-EUtilities | any NCBI Entrez database via E-utilities |
+| `Bio::DB::EMBL` | Bio-DB-EMBL | ENA / EMBL |
+| `Bio::DB::SwissProt` | Bio-DB-SwissProt | UniProtKB/Swiss-Prot |
+| `Bio::DB::RefSeq` | Bio-DB-RefSeq | NCBI RefSeq |
+| `Bio::DB::BioFetch` | Bio-DB-BioFetch | EBI dbfetch |
 
-Build: `docker build -t sghignone/alpine-bioperl:1.7.8-base .` or `docker build -f Dockerfile.remotedb -t sghignone/alpine-bioperl:1.7.8-remotedb .`
+`LWP::Protocol::https` and CA certificates are included, so the queries work over HTTPS.
 
+## Usage
+
+### Docker
+
+```bash
+docker pull sghignone/alpine-bioperl:1.7.8-base
+docker run --rm sghignone/alpine-bioperl:1.7.8-base            # prints the BioPerl version
+docker run --rm -v "$PWD":/data -w /data sghignone/alpine-bioperl:1.7.8-base perl my_script.pl
+```
+
+Fetch a GenBank record with the remotedb variant:
+
+```bash
+docker run --rm sghignone/alpine-bioperl:1.7.8-remotedb perl -MBio::DB::GenBank -e \
+  'my $s = Bio::DB::GenBank->new->get_Seq_by_acc("J00522"); print $s->desc, "\n"'
+```
+
+### Apptainer / Singularity
+
+Pull the Docker image directly:
+
+```bash
+apptainer pull alpine-bioperl_1.7.8-base.sif docker://sghignone/alpine-bioperl:1.7.8-base
+apptainer exec alpine-bioperl_1.7.8-base.sif perl my_script.pl
+```
+
+or build from the recipes in this repository:
+
+```bash
+apptainer build alpine-bioperl_1.7.8-base.sif Singularity
+apptainer build alpine-bioperl_1.7.8-remotedb.sif Singularity.remotedb
+apptainer test alpine-bioperl_1.7.8-base.sif
+```
+
+## Building
+
+```bash
+docker build -t sghignone/alpine-bioperl:1.7.8-base .
+docker build -f Dockerfile.remotedb -t sghignone/alpine-bioperl:1.7.8-remotedb .
+```
+
+Both recipes pin Alpine 3.25 and BioPerl 1.7.8, so rebuilding gives the same software
+versions.
 
 ## Distribution
-### singularity-hub
 
-[![https://www.singularity-hub.org/static/img/hosted-singularity--hub-%23e32929.svg](https://www.singularity-hub.org/static/img/hosted-singularity--hub-%23e32929.svg)](https://singularity-hub.org/collections/4244)
+- Docker Hub: https://hub.docker.com/r/sghignone/alpine-bioperl
+- Sylabs Library: https://cloud.sylabs.io/library/sghignone/toolbox/alpine-bioperl
+- Singularity Hub (older builds, the service is now archived): https://singularity-hub.org/collections/4244
 
-### singularity Library 
-https://cloud.sylabs.io/library/sghignone/toolbox/alpine-bioperl
+## Author
 
-### dokerhub
-https://hub.docker.com/repository/docker/sghignone/alpine-bioperl
+Stefano Ghignone, IPSP-CNR, Turin, Italy.
