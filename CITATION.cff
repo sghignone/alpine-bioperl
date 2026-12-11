@@ -5,7 +5,9 @@ type: software
 authors:
   - family-names: Ghignone
     given-names: Stefano
-    affiliation: "Institute for Sustainable Plant Protection (IPSP), CNR, Turin, Italy"
+    orcid: "https://orcid.org/0000-0002-2033-2286"
+    affiliation: "Institute for Sustainable Plant Protection (IPSP), National Research Council (CNR), Torino, Italy"
+abstract: "Lightweight BioPerl containers built on Alpine Linux, for workstations (Docker) and HPC clusters (Apptainer / Singularity)."
 version: 1.7.8
 date-released: 2026-12-11
 license: MIT
