@@ -1,7 +1,7 @@
 FROM alpine:3.25
 
 LABEL	maintainer="Stefano Ghignone, IPSP-CNR, Turin, Italy, stefano.ghignone[at]cnr.it"
-LABEL	version="1.7.8"
+LABEL	version="1.7.8-base"
 
 # Build tools go in a virtual package removed in the same layer, to keep the image small.
 RUN	apk add --no-cache \

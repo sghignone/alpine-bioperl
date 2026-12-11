@@ -4,7 +4,7 @@ From: alpine:3.25
 %labels
 	author Stefano Ghignone
 	maintainer sghignone
-	version 1.7.8
+	version 1.7.8-base
 
 %post
 	# Build tools go in a virtual package removed at the end, to keep the image small.

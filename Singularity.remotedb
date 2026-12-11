@@ -1,0 +1,33 @@
+Bootstrap: docker
+From: alpine:3.25
+
+%labels
+	author Stefano Ghignone
+	maintainer sghignone
+	version 1.7.8-remotedb
+
+%post
+	# Build tools go in a virtual package removed at the end, to keep the image small.
+	apk add --no-cache \
+		perl \
+		perl-db_file \
+		perl-dbd-pg \
+		expat \
+		libxml2 \
+		libxslt \
+		ca-certificates \
+		perl-lwp-protocol-https
+	apk add --no-cache --virtual .build-deps \
+		build-base \
+		perl-dev \
+		perl-app-cpanminus \
+		expat-dev \
+		libxml2-dev \
+		libxslt-dev
+	cpanm --quiet --notest Bundle::BioPerl Parallel::ForkManager Tree CJFIELDS/BioPerl-1.7.8.tar.gz \
+		Bio::DB::NCBIHelper Bio::DB::EUtilities Bio::DB::EMBL Bio::DB::SwissProt Bio::DB::RefSeq Bio::DB::BioFetch
+	apk del .build-deps
+	rm -rf /root/.cpanm /tmp/*
+
+%test
+	perl -MBio::DB::GenBank -MBio::Root::Version -e 'print "BioPerl $Bio::Root::Version::VERSION\n"'
