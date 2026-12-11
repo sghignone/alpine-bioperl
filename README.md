@@ -7,6 +7,7 @@
 [![Docker pulls](https://img.shields.io/docker/pulls/sghignone/alpine-bioperl?logo=docker&logoColor=white)](https://hub.docker.com/r/sghignone/alpine-bioperl)
 [![Image size (base)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-base?label=size%20base)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
 [![Image size (remotedb)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-remotedb?label=size%20remotedb)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
+[![License: MIT](https://img.shields.io/github/license/sghignone/alpine-bioperl)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/sghignone/alpine-bioperl)](https://github.com/sghignone/alpine-bioperl/commits/master)
 
 Lightweight [BioPerl](https://bioperl.org/) containers built on Alpine Linux, for
@@ -101,6 +102,18 @@ versions.
 - Docker Hub: https://hub.docker.com/r/sghignone/alpine-bioperl
 - Sylabs Library: https://cloud.sylabs.io/library/sghignone/toolbox/alpine-bioperl
 - Singularity Hub (older builds, the service is now archived): https://singularity-hub.org/collections/4244
+
+## Citation
+
+If you use these containers in your work, please cite them: see [CITATION.cff](CITATION.cff)
+(GitHub shows a ready-made reference under *Cite this repository*).
+
+## License
+
+The recipes and documentation in this repository are released under the [MIT License](LICENSE).
+The software installed inside the images keeps its own license: BioPerl and the other
+CPAN modules are distributed under the Perl 5 license (Artistic / GPL), and Alpine Linux
+packages under their respective licenses.
 
 ## Author
 

@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use these containers, please cite them as below."
+title: "alpine-bioperl: lightweight BioPerl containers for Docker and Apptainer"
+type: software
+authors:
+  - family-names: Ghignone
+    given-names: Stefano
+    affiliation: "Institute for Sustainable Plant Protection (IPSP), CNR, Turin, Italy"
+version: 1.7.8
+date-released: 2026-12-11
+license: MIT
+repository-code: "https://github.com/sghignone/alpine-bioperl"
+url: "https://hub.docker.com/r/sghignone/alpine-bioperl"
+keywords:
+  - bioperl
+  - bioinformatics
+  - docker
+  - apptainer
+  - singularity
+  - alpine-linux
+  - container
