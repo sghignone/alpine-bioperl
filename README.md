@@ -1,5 +1,5 @@
 # alpine-bioperl
-Singularity-recipe and docker-file, based on alpine linux, for Bioperl version 1.7.7.
+Singularity-recipe and docker-file, based on Alpine Linux 3.25, for BioPerl version 1.7.8.
 
 
 ## Distribution

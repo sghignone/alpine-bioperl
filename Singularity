@@ -1,25 +1,30 @@
 Bootstrap: docker
-From: alpine:latest
-
+From: alpine:3.25
 
 %labels
 	author Stefano Ghignone
 	maintainer sghignone
-	version 1.7.7
+	version 1.7.8
+
 %post
-	apk update && apk upgrade \
-	&& apk add --no-cache sudo build-base curl wget \
-	perl \
-	perl-doc \
-	perl-utils \
-	perl-dev \
-	perl-dbd-pg \
-	perl-db_file \
-	expat \
-	expat-dev \
-	libxml2-dev \
-	libxslt-dev
-	
-	#testing dependencies
-	curl -L http://cpanmin.us | perl - --sudo App::cpanminus
-	cpanm --quiet --notest Bundle::BioPerl Parallel::ForkManager Tree BioPerl
+	# Build tools go in a virtual package removed at the end, to keep the image small.
+	apk add --no-cache \
+		perl \
+		perl-db_file \
+		perl-dbd-pg \
+		expat \
+		libxml2 \
+		libxslt
+	apk add --no-cache --virtual .build-deps \
+		build-base \
+		perl-dev \
+		perl-app-cpanminus \
+		expat-dev \
+		libxml2-dev \
+		libxslt-dev
+	cpanm --quiet --notest Bundle::BioPerl Parallel::ForkManager Tree CJFIELDS/BioPerl-1.7.8.tar.gz
+	apk del .build-deps
+	rm -rf /root/.cpanm /tmp/*
+
+%test
+	perl -MBio::Root::Version -e 'print "BioPerl $Bio::Root::Version::VERSION\n"'
