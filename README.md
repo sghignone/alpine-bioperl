@@ -73,14 +73,20 @@ docker run --rm sghignone/alpine-bioperl:1.7.8-remotedb perl -MBio::DB::GenBank 
 
 ### Apptainer / Singularity
 
-Pull the Docker image directly:
+The recommended way is to pull the images from Docker Hub: Apptainer converts them to a
+SIF file, so there is nothing to build and no root access is needed.
 
 ```bash
-apptainer pull alpine-bioperl_1.7.8-base.sif docker://sghignone/alpine-bioperl:1.7.8-base
+apptainer pull alpine-bioperl_1.7.8-base.sif     docker://sghignone/alpine-bioperl:1.7.8-base
+apptainer pull alpine-bioperl_1.7.8-remotedb.sif docker://sghignone/alpine-bioperl:1.7.8-remotedb
+
 apptainer exec alpine-bioperl_1.7.8-base.sif perl my_script.pl
 ```
 
-or build from the recipes in this repository:
+With SingularityCE the same commands work with `singularity` in place of `apptainer`.
+
+To build the SIF locally instead (for example on a cluster without access to Docker Hub),
+use the recipes in this repository:
 
 ```bash
 apptainer build alpine-bioperl_1.7.8-base.sif Singularity
@@ -100,9 +106,12 @@ versions.
 
 ## Distribution
 
-- Docker Hub: https://hub.docker.com/r/sghignone/alpine-bioperl
-- Sylabs Library: https://cloud.sylabs.io/library/sghignone/toolbox/alpine-bioperl
-- Singularity Hub (older builds, the service is now archived): https://singularity-hub.org/collections/4244
+- Recipes (source): https://github.com/sghignone/alpine-bioperl
+- Images (Docker and Apptainer): https://hub.docker.com/r/sghignone/alpine-bioperl
+- Archived releases: https://doi.org/10.5281/zenodo.25108966
+
+Builds of BioPerl 1.7.7 and earlier were published on Singularity Hub, which closed in
+2021; use the Docker Hub images above instead.
 
 ## Citation
 
