@@ -135,4 +135,4 @@ packages under their respective licenses.
 
 ## Author
 
-Stefano Ghignone, IPSP-CNR, Turin, Italy.
+Stefano Ghignone, CNR-IPSP, Turin, Italy.
