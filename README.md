@@ -9,6 +9,7 @@
 [![Image size (remotedb)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-remotedb?label=size%20remotedb)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
 [![License: MIT](https://img.shields.io/github/license/sghignone/alpine-bioperl)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/sghignone/alpine-bioperl)](https://github.com/sghignone/alpine-bioperl/commits/master)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25108967.svg)](https://doi.org/10.5281/zenodo.25108967)
 
 Lightweight [BioPerl](https://bioperl.org/) containers built on Alpine Linux, for
 workstations (Docker) and HPC clusters (Apptainer / Singularity).
