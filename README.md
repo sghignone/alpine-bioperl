@@ -9,7 +9,7 @@
 [![Image size (remotedb)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-remotedb?label=size%20remotedb)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
 [![License: MIT](https://img.shields.io/github/license/sghignone/alpine-bioperl)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/sghignone/alpine-bioperl)](https://github.com/sghignone/alpine-bioperl/commits/master)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25108967.svg)](https://doi.org/10.5281/zenodo.25108967)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25108966.svg)](https://doi.org/10.5281/zenodo.25108966)
 
 Lightweight [BioPerl](https://bioperl.org/) containers built on Alpine Linux, for
 workstations (Docker) and HPC clusters (Apptainer / Singularity).
@@ -106,8 +106,14 @@ versions.
 
 ## Citation
 
-If you use these containers in your work, please cite them: see [CITATION.cff](CITATION.cff)
-(GitHub shows a ready-made reference under *Cite this repository*).
+If you use these containers in your work, please cite them:
+
+> Ghignone S. alpine-bioperl: lightweight BioPerl containers for Docker and Apptainer.
+> Zenodo. https://doi.org/10.5281/zenodo.25108966
+
+The DOI above always points to the latest release; the DOI of this version (v1.7.8) is
+[10.5281/zenodo.25108967](https://doi.org/10.5281/zenodo.25108967). Full metadata are in
+[CITATION.cff](CITATION.cff) (GitHub shows a ready-made reference under *Cite this repository*).
 
 ## License
 

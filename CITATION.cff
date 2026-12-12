@@ -9,7 +9,15 @@ authors:
     affiliation: "Institute for Sustainable Plant Protection (IPSP), National Research Council (CNR), Torino, Italy"
 abstract: "Lightweight BioPerl containers built on Alpine Linux, for workstations (Docker) and HPC clusters (Apptainer / Singularity)."
 version: 1.7.8
-date-released: 2026-12-11
+date-released: 2026-12-12
+doi: 10.5281/zenodo.25108966
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25108966
+    description: "Concept DOI: all versions, always resolves to the latest."
+  - type: doi
+    value: 10.5281/zenodo.25108967
+    description: "Version DOI for v1.7.8."
 license: MIT
 repository-code: "https://github.com/sghignone/alpine-bioperl"
 url: "https://hub.docker.com/r/sghignone/alpine-bioperl"
