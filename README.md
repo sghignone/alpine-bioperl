@@ -20,7 +20,7 @@ same BioPerl toolkit in a much smaller image: compilers and development headers 
 used only during the build and removed in the same layer, so the final image holds
 just Perl, BioPerl and the libraries they need at run time.
 
-![alpine-bioperl at a glance: Alpine base, Perl, BioPerl core, optional remote-database layer, Docker and Apptainer outputs, image sizes](docs/alpine-bioperl_infographic.jpg)
+![alpine-bioperl at a glance: layer stack of Alpine Linux 3.25, Perl and BioPerl 1.7.8 (base) with an optional remotedb layer for GenBank, GenPept, Taxonomy, EMBL, SwissProt and RefSeq; one image for Docker and Apptainer; download size 25 MB (base) and 26 MB (remotedb) versus 129 MB (old image) and 186 MB (BioContainers)](docs/alpine-bioperl_infographic.jpg)
 
 ## Variants
 
