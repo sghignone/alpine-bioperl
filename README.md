@@ -10,6 +10,7 @@
 [![License: MIT](https://img.shields.io/github/license/sghignone/alpine-bioperl)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/sghignone/alpine-bioperl)](https://github.com/sghignone/alpine-bioperl/commits/master)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25108966.svg)](https://doi.org/10.5281/zenodo.25108966)
+[![bio.tools](https://img.shields.io/badge/bio.tools-alpine--bioperl-blue)](https://bio.tools/alpine-bioperl)
 
 Lightweight [BioPerl](https://bioperl.org/) containers built on Alpine Linux, for
 workstations (Docker) and HPC clusters (Apptainer / Singularity).
@@ -109,6 +110,7 @@ versions.
 - Recipes (source): https://github.com/sghignone/alpine-bioperl
 - Images (Docker and Apptainer): https://hub.docker.com/r/sghignone/alpine-bioperl
 - Archived releases: https://doi.org/10.5281/zenodo.25108966
+- bio.tools entry: https://bio.tools/alpine-bioperl
 
 Builds of BioPerl 1.7.7 and earlier were published on Singularity Hub, which closed in
 2021; use the Docker Hub images above instead.
