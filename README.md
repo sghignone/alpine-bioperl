@@ -26,8 +26,8 @@ just Perl, BioPerl and the libraries they need at run time.
 
 | Tag | Recipes | Content | Size (uncompressed / download) |
 |---|---|---|---|
-| `1.7.8-base` | `Dockerfile`, `Singularity` | BioPerl 1.7.8 core, Bundle::BioPerl, Parallel::ForkManager, Tree, XML::LibXML, DB_File, DBD::Pg | 121 MB / 25 MB |
-| `1.7.8-remotedb` | `Dockerfile.remotedb`, `Singularity.remotedb` | base + remote database access over HTTPS | 128 MB / 26 MB |
+| `1.7.8-base` | `Dockerfile`, `alpine-bioperl-base.def` | BioPerl 1.7.8 core, Bundle::BioPerl, Parallel::ForkManager, Tree, XML::LibXML, DB_File, DBD::Pg | 121 MB / 25 MB |
+| `1.7.8-remotedb` | `Dockerfile.remotedb`, `alpine-bioperl-remotedb.def` | base + remote database access over HTTPS | 128 MB / 26 MB |
 
 For comparison, the previous image (BioPerl 1.7.7 on `alpine:latest`) was 557 MB / 129 MB.
 
@@ -90,8 +90,8 @@ To build the SIF locally instead (for example on a cluster without access to Doc
 use the recipes in this repository:
 
 ```bash
-apptainer build alpine-bioperl_1.7.8-base.sif Singularity
-apptainer build alpine-bioperl_1.7.8-remotedb.sif Singularity.remotedb
+apptainer build alpine-bioperl_1.7.8-base.sif alpine-bioperl-base.def
+apptainer build alpine-bioperl_1.7.8-remotedb.sif alpine-bioperl-remotedb.def
 apptainer test alpine-bioperl_1.7.8-base.sif
 ```
 
