@@ -1,7 +1,15 @@
 FROM alpine:3.25
 
-LABEL	maintainer="Stefano Ghignone, IPSP-CNR, Turin, Italy, stefano.ghignone[at]cnr.it"
-LABEL	version="1.7.8-remotedb"
+ARG	BUILD_DATE
+LABEL	org.opencontainers.image.title="alpine-bioperl (remotedb)" \
+		org.opencontainers.image.description="Lightweight BioPerl 1.7.8 on Alpine Linux with remote database access (GenBank, EMBL, SwissProt, RefSeq), for Docker and Apptainer/Singularity" \
+		org.opencontainers.image.version="1.7.8-remotedb" \
+		org.opencontainers.image.authors="Stefano Ghignone, CNR-IPSP, Turin, Italy <stefano.ghignone[at]cnr.it>" \
+		org.opencontainers.image.url="https://github.com/sghignone/alpine-bioperl" \
+		org.opencontainers.image.source="https://github.com/sghignone/alpine-bioperl" \
+		org.opencontainers.image.licenses="MIT AND (Artistic-1.0-Perl OR GPL-1.0-or-later)" \
+		org.opencontainers.image.created="${BUILD_DATE}" \
+		org.opencontainers.image.base.name="docker.io/library/alpine:3.25"
 
 # Build tools go in a virtual package removed in the same layer, to keep the image small.
 RUN	apk add --no-cache \

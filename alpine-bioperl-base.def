@@ -2,11 +2,17 @@ Bootstrap: docker
 From: alpine:3.25
 
 %labels
-	author Stefano Ghignone
-	maintainer sghignone
-	version 1.7.8-base
+	org.opencontainers.image.title alpine-bioperl (base)
+	org.opencontainers.image.description Lightweight BioPerl 1.7.8 on Alpine Linux, for Docker and Apptainer/Singularity
+	org.opencontainers.image.version 1.7.8-base
+	org.opencontainers.image.authors Stefano Ghignone, CNR-IPSP, Turin, Italy <stefano.ghignone[at]cnr.it>
+	org.opencontainers.image.url https://github.com/sghignone/alpine-bioperl
+	org.opencontainers.image.source https://github.com/sghignone/alpine-bioperl
+	org.opencontainers.image.licenses MIT AND (Artistic-1.0-Perl OR GPL-1.0-or-later)
+	org.opencontainers.image.base.name docker.io/library/alpine:3.25
 
 %post
+	echo "org.opencontainers.image.created $(date -u +%Y-%m-%dT%H:%M:%SZ)" >> "${APPTAINER_LABELS:-$SINGULARITY_LABELS}"
 	# Build tools go in a virtual package removed at the end, to keep the image small.
 	apk add --no-cache \
 		perl \
