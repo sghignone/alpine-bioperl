@@ -1,9 +1,11 @@
 FROM alpine:3.25
 
 ARG	BUILD_DATE
+# Container revision, set by the workflow from the release tag (v<BioPerl version>-<revision>).
+ARG	REVISION=dev
 LABEL	org.opencontainers.image.title="alpine-bioperl (remotedb)" \
 		org.opencontainers.image.description="Lightweight BioPerl 1.7.8 on Alpine Linux with remote database access (GenBank, EMBL, SwissProt, RefSeq), for Docker and Apptainer/Singularity" \
-		org.opencontainers.image.version="1.7.8-remotedb" \
+		org.opencontainers.image.version="1.7.8-${REVISION}-remotedb" \
 		org.opencontainers.image.authors="Stefano Ghignone, CNR-IPSP, Turin, Italy <stefano.ghignone[at]cnr.it>" \
 		org.opencontainers.image.url="https://github.com/sghignone/alpine-bioperl" \
 		org.opencontainers.image.source="https://github.com/sghignone/alpine-bioperl" \

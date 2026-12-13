@@ -24,10 +24,10 @@ just Perl, BioPerl and the libraries they need at run time.
 
 ## Variants
 
-| Tag | Recipes | Content | Size (uncompressed / download) |
-|---|---|---|---|
-| `1.7.8-base` | `Dockerfile`, `alpine-bioperl-base.def` | BioPerl 1.7.8 core, Bundle::BioPerl, Parallel::ForkManager, Tree, XML::LibXML, DB_File, DBD::Pg | 121 MB / 25 MB |
-| `1.7.8-remotedb` | `Dockerfile.remotedb`, `alpine-bioperl-remotedb.def` | base + remote database access over HTTPS | 128 MB / 26 MB |
+| Moving tag | Fixed tag (release 1.7.8-1) | Recipes | Content | Size (uncompressed / download) |
+|---|---|---|---|---|
+| `1.7.8-base` (= `latest`) | `1.7.8-1-base` | `Dockerfile`, `alpine-bioperl-base.def` | BioPerl 1.7.8 core, Bundle::BioPerl, Parallel::ForkManager, Tree, XML::LibXML, DB_File, DBD::Pg | 121 MB / 25 MB |
+| `1.7.8-remotedb` | `1.7.8-1-remotedb` | `Dockerfile.remotedb`, `alpine-bioperl-remotedb.def` | base + remote database access over HTTPS | 128 MB / 26 MB |
 
 For comparison, the previous image (BioPerl 1.7.7 on `alpine:latest`) was 557 MB / 129 MB.
 
@@ -54,6 +54,15 @@ core distribution. The `remotedb` variant installs them:
 | `Bio::DB::BioFetch` | Bio-DB-BioFetch | EBI dbfetch |
 
 `LWP::Protocol::https` and CA certificates are included, so the queries work over HTTPS.
+
+## Versions and tags
+
+Releases of this repository are numbered `<BioPerl version>-<revision>`, e.g. `1.7.8-1`. The revision counts changes to the recipes for the same BioPerl version (`1.7.8-2`, `1.7.8-3`, …) and restarts at 1 when BioPerl changes. Each release is a git tag (`v1.7.8-1`), archived on Zenodo, and publishes two kinds of Docker Hub tags:
+
+- **moving tags**, e.g. `1.7.8-base` and `latest`: always the newest revision of that variant;
+- **fixed tags**, e.g. `1.7.8-1-base`: one build, never overwritten.
+
+For a paper, cite the fixed tag (or the image digest) in the methods, e.g. *BioPerl 1.7.8 (container sghignone/alpine-bioperl:1.7.8-1-base)*. The first release, `v1.7.8` (December 2026), predates this scheme.
 
 ## Usage
 

@@ -8,7 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0002-2033-2286"
     affiliation: "Institute for Sustainable Plant Protection (IPSP), National Research Council (CNR), Torino, Italy"
 abstract: "Lightweight BioPerl containers built on Alpine Linux, for workstations (Docker) and HPC clusters (Apptainer / Singularity)."
-version: 1.7.8
+version: 1.7.8-1
 date-released: 2026-12-12
 doi: 10.5281/zenodo.25108966
 identifiers:
