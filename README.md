@@ -133,6 +133,8 @@ The software installed inside the images keeps its own license: BioPerl and the 
 CPAN modules are distributed under the Perl 5 license (Artistic / GPL), and Alpine Linux
 packages under their respective licenses.
 
+The Perl camel image used in the infographic is a trademark of O'Reilly Media, Inc. Used with permission.
+
 ## Author
 
 Stefano Ghignone, CNR-IPSP, Turin, Italy.
