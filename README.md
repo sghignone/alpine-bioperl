@@ -4,6 +4,7 @@
 [![BioPerl 1.7.8](https://img.shields.io/badge/BioPerl-1.7.8-39457E?logo=perl&logoColor=white)](https://metacpan.org/dist/BioPerl)
 [![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)](#docker)
 [![Apptainer / Singularity](https://img.shields.io/badge/Apptainer%20%2F%20Singularity-ready-1D2D44)](#apptainer--singularity)
+[![Apptainer SIF on GHCR](https://img.shields.io/badge/SIF-ghcr.io-1D2D44?logo=github)](https://github.com/users/sghignone/packages/container/package/alpine-bioperl)
 [![Docker pulls](https://img.shields.io/docker/pulls/sghignone/alpine-bioperl?logo=docker&logoColor=white)](https://hub.docker.com/r/sghignone/alpine-bioperl)
 [![Image size (base)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-base?label=size%20base)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
 [![Image size (remotedb)](https://img.shields.io/docker/image-size/sghignone/alpine-bioperl/1.7.8-remotedb?label=size%20remotedb)](https://hub.docker.com/r/sghignone/alpine-bioperl/tags)
@@ -57,14 +58,21 @@ core distribution. The `remotedb` variant installs them:
 
 ## Versions and tags
 
-Releases of this repository are numbered `<BioPerl version>-<revision>`, e.g. `1.7.8-1`. The revision counts changes to the recipes for the same BioPerl version (`1.7.8-2`, `1.7.8-3`, …) and restarts at 1 when BioPerl changes. Each release is a git tag (`v1.7.8-1`), archived on Zenodo, and publishes two kinds of Docker Hub tags:
+Releases of this repository are numbered `<BioPerl version>-<revision>`, e.g. `1.7.8-1`. The revision counts changes to the recipes for the same BioPerl version (`1.7.8-2`, `1.7.8-3`, …) and restarts at 1 when BioPerl changes. Each release is a git tag (`v1.7.8-1`), archived on Zenodo, and publishes the same two kinds of tags on Docker Hub (Docker images) and on the GitHub Container Registry (Apptainer `.sif` images):
 
 - **moving tags**, e.g. `1.7.8-base` and `latest`: always the newest revision of that variant;
 - **fixed tags**, e.g. `1.7.8-1-base`: one build, never overwritten.
 
-For a paper, cite the fixed tag (or the image digest) in the methods, e.g. *BioPerl 1.7.8 (container sghignone/alpine-bioperl:1.7.8-1-base)*. The first release, `v1.7.8` (December 2026), predates this scheme.
+For a paper, cite the fixed tag (or the image digest) in the methods, e.g. *BioPerl 1.7.8 (container sghignone/alpine-bioperl:1.7.8-1-base)* or, with Apptainer, *ghcr.io/sghignone/alpine-bioperl:1.7.8-1-base*. The first release, `v1.7.8` (December 2026), predates this scheme.
 
 ## Usage
+
+Docker and Apptainer use **different registries**. Pick the section for the tool installed on your machine: you do not need both.
+
+| You use | Images are on | Command |
+|---|---|---|
+| Docker (laptop, workstation) | Docker Hub, `sghignone/alpine-bioperl` | `docker pull` |
+| Apptainer / Singularity (servers, HPC) | GitHub Container Registry, `ghcr.io/sghignone/alpine-bioperl` | `apptainer pull oras://` |
 
 ### Docker
 
@@ -83,26 +91,35 @@ docker run --rm sghignone/alpine-bioperl:1.7.8-remotedb perl -MBio::DB::GenBank 
 
 ### Apptainer / Singularity
 
-The recommended way is to pull the images from Docker Hub: Apptainer converts them to a
-SIF file, so there is nothing to build and no root access is needed.
+1. Download the ready-made `.sif` file (once). Copy the line for the variant you want:
 
-```bash
-apptainer pull alpine-bioperl_1.7.8-base.sif     docker://sghignone/alpine-bioperl:1.7.8-base
-apptainer pull alpine-bioperl_1.7.8-remotedb.sif docker://sghignone/alpine-bioperl:1.7.8-remotedb
+   ```bash
+   apptainer pull alpine-bioperl_1.7.8-base.sif     oras://ghcr.io/sghignone/alpine-bioperl:1.7.8-base
+   apptainer pull alpine-bioperl_1.7.8-remotedb.sif oras://ghcr.io/sghignone/alpine-bioperl:1.7.8-remotedb
+   ```
 
-apptainer exec alpine-bioperl_1.7.8-base.sif perl my_script.pl
-```
+   This downloads the `.sif` built in GitHub Actions from the `.def` recipe of this repository: nothing to convert, no root access, no account needed. With SingularityCE, write `singularity` in place of `apptainer`.
 
-With SingularityCE the same commands work with `singularity` in place of `apptainer`.
+2. Run your script:
 
-To build the SIF locally instead (for example on a cluster without access to Docker Hub),
-use the recipes in this repository:
+   ```bash
+   apptainer exec alpine-bioperl_1.7.8-base.sif perl my_script.pl
+   ```
 
-```bash
-apptainer build alpine-bioperl_1.7.8-base.sif alpine-bioperl-base.def
-apptainer build alpine-bioperl_1.7.8-remotedb.sif alpine-bioperl-remotedb.def
-apptainer test alpine-bioperl_1.7.8-base.sif
-```
+**Alternatives**, if `oras://` does not work on your system (very old Apptainer/Singularity, or a firewall that blocks ghcr.io):
+
+- convert the Docker Hub image to a `.sif` while pulling:
+
+  ```bash
+  apptainer pull alpine-bioperl_1.7.8-base.sif docker://sghignone/alpine-bioperl:1.7.8-base
+  ```
+
+- build it yourself from the recipe (needs root or `--fakeroot`):
+
+  ```bash
+  apptainer build alpine-bioperl_1.7.8-base.sif alpine-bioperl-base.def
+  apptainer test alpine-bioperl_1.7.8-base.sif
+  ```
 
 ## Building
 
@@ -117,12 +134,13 @@ versions.
 ## Distribution
 
 - Recipes (source): https://github.com/sghignone/alpine-bioperl
-- Images (Docker and Apptainer): https://hub.docker.com/r/sghignone/alpine-bioperl
+- Docker images: https://hub.docker.com/r/sghignone/alpine-bioperl
+- Apptainer images (`.sif`): https://github.com/users/sghignone/packages/container/package/alpine-bioperl
 - Archived releases: https://doi.org/10.5281/zenodo.25108966
 - bio.tools entry: https://bio.tools/alpine-bioperl
 
 Builds of BioPerl 1.7.7 and earlier were published on Singularity Hub, which closed in
-2021; use the Docker Hub images above instead.
+2021; use the images above instead.
 
 ## Citation
 
