@@ -33,7 +33,7 @@ From: alpine:3.25
 	cpanm --quiet --notest Bundle::BioPerl Parallel::ForkManager Tree CJFIELDS/BioPerl-1.7.8.tar.gz \
 		Bio::DB::NCBIHelper Bio::DB::EUtilities Bio::DB::EMBL Bio::DB::SwissProt Bio::DB::RefSeq Bio::DB::BioFetch
 	apk del .build-deps
-	rm -rf /root/.cpanm /tmp/*
+	rm -rf /root/.cpanm
 
 %test
 	perl -MBio::DB::GenBank -MBio::Root::Version -e 'print "BioPerl $Bio::Root::Version::VERSION\n"'
